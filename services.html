@@ -4,78 +4,235 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Services — MC G. S.</title>
+  <meta name="description" content="Sites vitrines, e-commerce, landing pages et SEO technique par MC G. S." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#05070f;--card:rgba(255,255,255,.035);--border:rgba(255,255,255,.09);--text:#f8fafc;--muted:#94a3b8;--cyan:#22d3ee;--violet:#8b5cf6;--pink:#ec4899}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;min-height:100vh}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px circle at 12% 8%,rgba(34,211,238,.16),transparent 50%),radial-gradient(700px circle at 88% 18%,rgba(139,92,246,.18),transparent 55%),radial-gradient(600px circle at 50% 100%,rgba(236,72,153,.10),transparent 55%)}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1160px,92%);margin-inline:auto}
+    /* Header */
+    .header{position:sticky;top:0;z-index:100;backdrop-filter:blur(18px);background:rgba(5,7,15,.72);border-bottom:1px solid var(--border)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+    .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:.5rem}
+    .logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 14px var(--cyan)}
+    .nav{display:flex;align-items:center;gap:1.6rem}
+    .nav a{font-size:.94rem;color:var(--muted);font-weight:500;transition:.2s;position:relative}
+    .nav a:hover,.nav a.active{color:#fff}
+    .nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:2px}
+    .nav-cta{padding:.55rem 1.1rem!important;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#05070f!important;font-weight:700!important;box-shadow:0 6px 20px rgba(34,211,238,.22)}
+    .menu-btn{display:none;background:var(--card);border:1px solid var(--border);color:#fff;padding:.45rem .75rem;border-radius:10px;font-size:1.2rem;cursor:pointer}
+    /* Hero / Page Head */
+    .page-head{padding:4.5rem 0 3rem;text-align:center}
+    .badge{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem 1rem;border-radius:999px;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.3);color:var(--cyan);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1.2rem}
+    .badge i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);display:inline-block}
+    h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:1.1rem}
+    .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sub{color:var(--muted);font-size:1.12rem;max-width:620px;margin:0 auto}
+    /* Bento Grid Services */
+    .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;padding:1.5rem 0 4rem}
+    .s-card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--border);border-radius:22px;padding:1.8rem;overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s;display:flex;flex-direction:column}
+    .s-card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.42);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px rgba(34,211,238,.15)}
+    .s-card::after{content:"";position:absolute;top:-60px;right:-60px;width:160px;height:160px;background:radial-gradient(circle,rgba(139,92,246,.18),transparent 70%);pointer-events:none}
+    .s-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.3rem}
+    .icon-box{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--cyan)}
+    .icon-box svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .num{font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:700;color:rgba(255,255,255,.25);letter-spacing:.08em}
+    .s-card h3{font-size:1.25rem;margin-bottom:.55rem;font-weight:700}
+    .s-card p{color:var(--muted);font-size:.95rem;margin-bottom:1.2rem}
+    .s-list{list-style:none;margin-top:auto;display:flex;flex-direction:column;gap:.45rem;font-size:.9rem;color:#cbd5e1}
+    .s-list li{display:flex;align-items:center;gap:.5rem}
+    .s-list li::before{content:"✓";color:var(--cyan);font-weight:800}
+    /* Process */
+    .section{padding:4rem 0;border-top:1px solid var(--border)}
+    .section-title{text-align:center;margin-bottom:2.6rem}
+    .section-title h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:.5rem}
+    .section-title p{color:var(--muted)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+    .step{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.5rem;position:relative}
+    .step-num{font-family:'Space Grotesk',sans-serif;font-size:.85rem;font-weight:700;color:var(--cyan);margin-bottom:.7rem;display:inline-block;padding:.25rem .6rem;border-radius:8px;background:rgba(34,211,238,.1)}
+    .step h3{font-size:1.05rem;margin-bottom:.4rem}
+    .step p{color:var(--muted);font-size:.9rem}
+    /* Stats strip */
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+    .stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.4rem;text-align:center}
+    .stat strong{font-family:'Space Grotesk',sans-serif;font-size:1.9rem;display:block;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .stat span{color:var(--muted);font-size:.88rem}
+    /* CTA Banner */
+    .cta-banner{margin:4rem 0;padding:3rem 2rem;border-radius:24px;text-align:center;background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(139,92,246,.16));border:1px solid rgba(255,255,255,.12)}
+    .cta-banner h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:.7rem}
+    .cta-banner p{color:var(--muted);margin-bottom:1.6rem}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.7rem;border-radius:12px;font-weight:700;transition:.22s;cursor:pointer;border:none}
+    .btn-primary{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#05070f;box-shadow:0 10px 28px rgba(34,211,238,.28)}
+    .btn-primary:hover{transform:translateY(-2px)}
+    /* Footer */
+    .footer{border-top:1px solid var(--border);padding:2rem 0;color:var(--muted);font-size:.9rem}
+    .footer-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .footer a:hover{color:#fff}
+    .f-links{display:flex;gap:1.3rem}
+    @media(max-width:900px){.bento,.steps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr}}
+    @media(max-width:680px){.menu-btn{display:block}.nav{position:absolute;top:100%;left:0;right:0;background:#080c18;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;padding:1.2rem 1.5rem;display:none}.nav.open{display:flex}.bento,.steps{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
   <header class="header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="logo">◆ MC <span>G. S.</span></a>
-      <button class="menu-toggle" aria-label="Menu">☰</button>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo"><span class="logo-dot"></span> MC G. S.</a>
+      <button class="menu-btn" aria-label="Menu">☰</button>
       <nav class="nav">
         <a href="index.html">Accueil</a>
         <a href="services.html" class="active">Services</a>
         <a href="realisations.html">Réalisations</a>
         <a href="a-propos.html">À propos</a>
-        <a href="contact.html" class="nav-btn">Contact</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="badge">Mes prestations</span>
-        <h2>Des sites pensés pour <span class="gradient">performer</span></h2>
-        <p>Chaque projet est conçu sur mesure : rapide, responsive et prêt à convertir.</p>
-      </div>
+  <main>
+    <section class="page-head container">
+      <span class="badge"><i></i> Mes prestations</span>
+      <h1>Des sites pensés pour <span class="grad">performer</span>.</h1>
+      <p class="sub">Chaque projet est conçu sur mesure : rapide, responsive, optimisé SEO et prêt à convertir vos visiteurs.</p>
+    </section>
 
-      <div class="grid-3">
-        <div class="card reveal">
-          <span class="icon">🌐</span>
+    <section class="container">
+      <div class="bento">
+        <article class="s-card">
+          <div class="s-top">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+            <span class="num">01</span>
+          </div>
           <h3>Site Vitrine</h3>
           <p>Présentez votre activité avec une image professionnelle, un design unique et un référencement local solide.</p>
-        </div>
-        <div class="card reveal">
-          <span class="icon">🛒</span>
+          <ul class="s-list">
+            <li>Design sur mesure</li>
+            <li>100% responsive</li>
+            <li>SEO local inclus</li>
+          </ul>
+        </article>
+
+        <article class="s-card">
+          <div class="s-top">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
+            <span class="num">02</span>
+          </div>
           <h3>E-commerce</h3>
           <p>Boutique en ligne rapide, tunnel d'achat fluide et paiements sécurisés pour maximiser vos ventes.</p>
-        </div>
-        <div class="card reveal">
-          <span class="icon">🚀</span>
+          <ul class="s-list">
+            <li>Catalogue dynamique</li>
+            <li>Paiement sécurisé</li>
+            <li>Suivi des commandes</li>
+          </ul>
+        </article>
+
+        <article class="s-card">
+          <div class="s-top">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+            <span class="num">03</span>
+          </div>
           <h3>Landing Page</h3>
           <p>Une page unique orientée conversion pour vos campagnes publicitaires et lancements de produits.</p>
-        </div>
-        <div class="card reveal">
-          <span class="icon">📱</span>
+          <ul class="s-list">
+            <li>Copywriting orienté vente</li>
+            <li>Formulaire intelligent</li>
+            <li>Chargement ultra-rapide</li>
+          </ul>
+        </article>
+
+        <article class="s-card">
+          <div class="s-top">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
+            <span class="num">04</span>
+          </div>
           <h3>Responsive Mobile</h3>
           <p>Une expérience parfaite sur smartphone, tablette et ordinateur, sans compromis.</p>
-        </div>
-        <div class="card reveal">
-          <span class="icon">🔍</span>
+          <ul class="s-list">
+            <li>Mobile-first</li>
+            <li>Touch & accessibilité</li>
+            <li>Images optimisées</li>
+          </ul>
+        </article>
+
+        <article class="s-card">
+          <div class="s-top">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+            <span class="num">05</span>
+          </div>
           <h3>SEO Technique</h3>
           <p>Balises meta, données structurées, vitesse et sitemap pour être trouvé sur Google.</p>
-        </div>
-        <div class="card reveal">
-          <span class="icon">🛠️</span>
+          <ul class="s-list">
+            <li>Audit technique</li>
+            <li>Schema.org & OpenGraph</li>
+            <li>Sitemap XML</li>
+          </ul>
+        </article>
+
+        <article class="s-card">
+          <div class="s-top">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2 2.3-2.3z"/></svg></div>
+            <span class="num">06</span>
+          </div>
           <h3>Maintenance & Évolution</h3>
           <p>Mises à jour, corrections et ajout de nouvelles fonctionnalités au fil du temps.</p>
+          <ul class="s-list">
+            <li>Sauvegardes régulières</li>
+            <li>Monitoring & sécurité</li>
+            <li>Évolutions continues</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Ma méthode en <span class="grad">4 étapes</span></h2>
+          <p>Un processus clair, du premier échange à la mise en ligne.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="step-num">Étape 01</span><h3>Brief & Stratégie</h3><p>Nous définissons vos objectifs, votre cible et l'arborescence idéale.</p></div>
+          <div class="step"><span class="step-num">Étape 02</span><h3>UI / UX Design</h3><p>Création d'une interface moderne, cohérente et orientée conversion.</p></div>
+          <div class="step"><span class="step-num">Étape 03</span><h3>Code propre</h3><p>Développement rapide, sémantique, accessible et responsive.</p></div>
+          <div class="step"><span class="step-num">Étape 04</span><h3>SEO & Lancement</h3><p>Optimisation technique, tests de vitesse et mise en ligne sereine.</p></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>100/100</strong><span>Objectif Lighthouse</span></div>
+          <div class="stat"><strong>&lt; 1s</strong><span>Temps de chargement visé</span></div>
+          <div class="stat"><strong>100%</strong><span>Responsive & accessible</span></div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <section class="container">
+      <div class="cta-banner">
+        <h2>Un projet en tête ? <span class="grad">Donnons-lui vie.</span></h2>
+        <p>Parlons de vos besoins et obtenez un devis clair sous 24h.</p>
+        <a href="contact.html" class="btn btn-primary">Démarrer mon projet →</a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-content">
+    <div class="container footer-in">
       <p>© <span id="year"></span> MC G. S. — Tous droits réservés.</p>
-      <div class="footer-links">
+      <div class="f-links">
         <a href="mentions-legales.html">Mentions légales</a>
         <a href="confidentialite.html">Confidentialité</a>
       </div>
     </div>
   </footer>
-  <script src="app.js" defer></script>
+
+  <script>
+    const btn=document.querySelector('.menu-btn'),nav=document.querySelector('.nav');
+    btn?.addEventListener('click',()=>{nav.classList.toggle('open');btn.textContent=nav.classList.contains('open')?'✕':'☰'});
+    const y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+  </script>
 </body>
 </html>
