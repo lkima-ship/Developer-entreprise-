@@ -4,100 +4,80 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mentions légales — MC G. S.</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#05070f;--card:rgba(255,255,255,.035);--border:rgba(255,255,255,.09);--text:#f8fafc;--muted:#94a3b8;--cyan:#22d3ee;--violet:#8b5cf6;--pink:#ec4899}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;min-height:100vh}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px circle at 12% 8%,rgba(34,211,238,.16),transparent 50%),radial-gradient(700px circle at 88% 18%,rgba(139,92,246,.18),transparent 55%),radial-gradient(600px circle at 50% 100%,rgba(236,72,153,.10),transparent 55%)}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1160px,92%);margin-inline:auto}
+    .header{position:sticky;top:0;z-index:100;backdrop-filter:blur(18px);background:rgba(5,7,15,.72);border-bottom:1px solid var(--border)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+    .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:.5rem}
+    .logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 14px var(--cyan)}
+    .nav{display:flex;align-items:center;gap:1.6rem}
+    .nav a{font-size:.94rem;color:var(--muted);font-weight:500;transition:.2s}
+    .nav a:hover{color:#fff}
+    .nav-cta{padding:.55rem 1.1rem!important;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#05070f!important;font-weight:700!important}
+    .menu-btn{display:none;background:var(--card);border:1px solid var(--border);color:#fff;padding:.45rem .75rem;border-radius:10px;font-size:1.2rem;cursor:pointer}
+    .legal-wrap{padding:4rem 0}
+    .legal-box{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--border);border-radius:22px;padding:2.4rem;color:var(--muted)}
+    .legal-box h1{font-family:'Space Grotesk',sans-serif;color:#fff;font-size:clamp(2rem,4vw,2.8rem);margin-bottom:1.2rem}
+    .legal-box h2{color:#fff;font-size:1.22rem;margin:1.6rem 0 .5rem}
+    .legal-box p{margin-bottom:.6rem}
+    .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .footer{border-top:1px solid var(--border);padding:2rem 0;color:var(--muted);font-size:.9rem}
+    .footer-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .f-links{display:flex;gap:1.3rem}
+    @media(max-width:680px){.menu-btn{display:block}.nav{position:absolute;top:100%;left:0;right:0;background:#080c18;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;padding:1.2rem 1.5rem;display:none}.nav.open{display:flex}}
+  </style>
 </head>
 <body>
   <header class="header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="logo">◆ MC <span>G. S.</span></a>
-      <button class="menu-toggle" aria-label="Menu">☰</button>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo"><span class="logo-dot"></span> MC G. S.</a>
+      <button class="menu-btn" aria-label="Menu">☰</button>
       <nav class="nav">
         <a href="index.html">Accueil</a>
         <a href="services.html">Services</a>
         <a href="realisations.html">Réalisations</a>
         <a href="a-propos.html">À propos</a>
-        <a href="contact.html" class="nav-btn">Contact</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="section">
-    <div class="container">
-      <div class="legal-box">
-        <h1>Mentions légales</h1>
-        <h2>Éditeur du site</h2>
-        <p>Ce site est édité par MC G. S., développement web créatif.</p>
-        <h2>Hébergement</h2>
-        <p>Le site est hébergé gratuitement sur GitHub Pages (GitHub, Inc.).</p>
-        <h2>Propriété intellectuelle</h2>
-        <p>L'ensemble des contenus (textes, visuels, code) est protégé. Toute reproduction sans autorisation est interdite.</p>
-        <h2>Responsabilité</h2>
-        <p>Les informations fournies sont à titre indicatif et peuvent évoluer sans préavis.</p>
-      </div>
+  <main class="container legal-wrap">
+    <div class="legal-box">
+      <h1>Mentions <span class="grad">légales</span></h1>
+      <h2>Éditeur du site</h2>
+      <p>Ce site est édité par MC G. S., développement web créatif.</p>
+      <h2>Hébergement</h2>
+      <p>Le site est hébergé gratuitement sur GitHub Pages (GitHub, Inc.).</p>
+      <h2>Propriété intellectuelle</h2>
+      <p>L'ensemble des contenus (textes, visuels, code) est protégé. Toute reproduction sans autorisation est interdite.</p>
+      <h2>Responsabilité</h2>
+      <p>Les informations fournies sont à titre indicatif et peuvent évoluer sans préavis.</p>
     </div>
   </main>
 
   <footer class="footer">
-    <div class="container footer-content">
+    <div class="container footer-in">
       <p>© <span id="year"></span> MC G. S.</p>
-      <div class="footer-links">
+      <div class="f-links">
         <a href="mentions-legales.html">Mentions légales</a>
         <a href="confidentialite.html">Confidentialité</a>
       </div>
     </div>
   </footer>
-  <script src="app.js" defer></script>
-</body>
-</html><!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mentions légales — MC G. S.</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="assets/style.css" />
-</head>
-<body>
-  <header class="header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="logo">◆ MC <span>G. S.</span></a>
-      <button class="menu-toggle" aria-label="Menu">☰</button>
-      <nav class="nav">
-        <a href="index.html">Accueil</a>
-        <a href="services.html">Services</a>
-        <a href="realisations.html">Réalisations</a>
-        <a href="a-propos.html">À propos</a>
-        <a href="contact.html" class="nav-btn">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="section">
-    <div class="container">
-      <div class="legal-box">
-        <h1>Mentions légales</h1>
-        <h2>Éditeur du site</h2>
-        <p>Ce site est édité par MC G. S., développement web créatif.</p>
-        <h2>Hébergement</h2>
-        <p>Le site est hébergé gratuitement sur GitHub Pages (GitHub, Inc.).</p>
-        <h2>Propriété intellectuelle</h2>
-        <p>L'ensemble des contenus (textes, visuels, code) est protégé. Toute reproduction sans autorisation est interdite.</p>
-        <h2>Responsabilité</h2>
-        <p>Les informations fournies sont à titre indicatif et peuvent évoluer sans préavis.</p>
-      </div>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-content">
-      <p>© <span id="year"></span> MC G. S.</p>
-      <div class="footer-links">
-        <a href="mentions-legales.html">Mentions légales</a>
-        <a href="confidentialite.html">Confidentialité</a>
-      </div>
-    </div>
-  </footer>
-  <script src="app.js" defer></script>
+  <script>
+    const btn=document.querySelector('.menu-btn'),nav=document.querySelector('.nav');
+    btn?.addEventListener('click',()=>{nav.classList.toggle('open');btn.textContent=nav.classList.contains('open')?'✕':'☰'});
+    const y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+  </script>
 </body>
 </html>
