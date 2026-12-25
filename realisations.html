@@ -1,134 +1,104 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Réalisations — MC G. S.</title>
-  <meta name="description" content="Exemples de réalisations : sites vitrine, landing pages SEO et intégrations UI." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Aller au contenu</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-mark" aria-hidden="true">◆</span>
-        <span class="brand-text">MC G. S.</span>
-      </a>
-
-      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="site-nav">
-        <span></span><span></span><span></span>
-      </button>
-
-      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="logo">◆ MC <span>G. S.</span></a>
+      <button class="menu-toggle" aria-label="Menu">☰</button>
+      <nav class="nav">
         <a href="index.html">Accueil</a>
         <a href="services.html">Services</a>
         <a href="realisations.html" class="active">Réalisations</a>
         <a href="a-propos.html">À propos</a>
-        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="nav-btn">Contact</a>
       </nav>
     </div>
-    <div class="header-glow" aria-hidden="true"></div>
   </header>
 
-  <main id="main">
-    <section class="page-hero">
-      <div class="container">
-        <div class="page-hero-inner">
-          <div class="pill">Réalisations</div>
-          <h1>Des projets qui donnent envie.</h1>
-          <p class="lead">Modèle de présentation : remplace les descriptions par tes vrais projets.</p>
-        </div>
+  <main class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge">Portfolio</span>
+        <h2>Mes <span class="gradient">réalisations</span> récentes</h2>
+        <p>Un aperçu de projets web modernes, rapides et orientés utilisateur.</p>
       </div>
-    </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="cards cards-3">
-          <article class="card reveal">
-            <h3>Projet 01 — Site vitrine moderne</h3>
-            <p><strong>Objectif :</strong> présenter l’offre clairement et augmenter la conversion.</p>
-            <p class="muted"><strong>Stack :</strong> [à préciser]</p>
-            <div class="tagrow">
-              <span class="tag">Vitrine</span><span class="tag">UI moderne</span>
-            </div>
-          </article>
+      <div class="grid-3">
+        <article class="project-card reveal">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Projet E-commerce" />
+          <div class="project-body">
+            <span class="project-tag">E-commerce</span>
+            <h3>Nova Shop</h3>
+            <p>Boutique mode moderne avec paiement intégré et filtres dynamiques.</p>
+          </div>
+        </article>
 
-          <article class="card reveal">
-            <h3>Projet 02 — Landing page SEO</h3>
-            <p><strong>Objectif :</strong> attirer du trafic et capter des leads.</p>
-            <p class="muted"><strong>Stack :</strong> [à préciser]</p>
-            <div class="tagrow">
-              <span class="tag">SEO</span><span class="tag">Conversion</span>
-            </div>
-          </article>
+        <article class="project-card reveal">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Projet SaaS Dashboard" />
+          <div class="project-body">
+            <span class="project-tag">SaaS / Dashboard</span>
+            <h3>DataPulse</h3>
+            <p>Tableau de bord analytique temps réel avec graphiques interactifs.</p>
+          </div>
+        </article>
 
-          <article class="card reveal">
-            <h3>Projet 03 — Intégration UI</h3>
-            <p><strong>Objectif :</strong> interface rapide, accessible et responsive.</p>
-            <p class="muted"><strong>Stack :</strong> [à préciser]</p>
-            <div class="tagrow">
-              <span class="tag">Front</span><span class="tag">Perf</span>
-            </div>
-          </article>
+        <article class="project-card reveal">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Site Restaurant" />
+          <div class="project-body">
+            <span class="project-tag">Vitrine</span>
+            <h3>Maison Épicure</h3>
+            <p>Site de restaurant haut de gamme avec réservation en ligne.</p>
+          </div>
+        </article>
 
-          <article class="card reveal">
-            <h3>Projet 04 — E-commerce light</h3>
-            <p><strong>Objectif :</strong> expérience shopping simple et fluide.</p>
-            <p class="muted"><strong>Stack :</strong> [à préciser]</p>
-            <div class="tagrow">
-              <span class="tag">E-commerce</span><span class="tag">UX</span>
-            </div>
-          </article>
+        <article class="project-card reveal">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="Site Immobilier" />
+          <div class="project-body">
+            <span class="project-tag">Immobilier</span>
+            <h3>Estia Immo</h3>
+            <p>Plateforme de biens immobiliers avec recherche avancée et carte.</p>
+          </div>
+        </article>
 
-          <article class="card reveal">
-            <h3>Projet 05 — UI & composants</h3>
-            <p><strong>Objectif :</strong> bibliothèque de composants cohérents.</p>
-            <p class="muted"><strong>Stack :</strong> [à préciser]</p>
-            <div class="tagrow">
-              <span class="tag">UI</span><span class="tag">Composants</span>
-            </div>
-          </article>
+        <article class="project-card reveal">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Portfolio créatif" />
+          <div class="project-body">
+            <span class="project-tag">Portfolio</span>
+            <h3>Studio Créa</h3>
+            <p>Portfolio animé pour photographe avec galerie plein écran.</p>
+          </div>
+        </article>
 
-          <article class="card reveal">
-            <h3>Projet 06 — Refondation design</h3>
-            <p><strong>Objectif :</strong> moderniser le site sans perdre la structure.</p>
-            <p class="muted"><strong>Stack :</strong> [à préciser]</p>
-            <div class="tagrow">
-              <span class="tag">Design</span><span class="tag">Refonte</span>
-            </div>
-          </article>
-        </div>
-
-        <div class="cta-row reveal" style="margin-top: 28px;">
-          <a class="btn btn-primary" href="contact.html">Demander un devis</a>
-          <a class="btn btn-ghost" href="services.html">Voir les services</a>
-        </div>
+        <article class="project-card reveal">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Landing SaaS" />
+          <div class="project-body">
+            <span class="project-tag">Landing Page</span>
+            <h3>LaunchPro</h3>
+            <p>Page de lancement optimisée pour une campagne d'acquisition.</p>
+          </div>
+        </article>
       </div>
-    </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <div class="footer-brand">
-          <span class="brand-mark" aria-hidden="true">◆</span>
-          <span>MC G. S.</span>
-        </div>
-        <div class="footer-copy">Développement Web créatif — du design à la mise en ligne.</div>
-      </div>
-      <div class="footer-right">
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> MC G. S. — Tous droits réservés.</p>
+      <div class="footer-links">
         <a href="mentions-legales.html">Mentions légales</a>
         <a href="confidentialite.html">Confidentialité</a>
       </div>
     </div>
-
-    <div class="container footer-bottom">
-      <span>© <span id="year"></span> MC G. S. — Tous droits réservés</span>
-    </div>
   </footer>
-
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
