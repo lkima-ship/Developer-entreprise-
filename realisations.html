@@ -5,100 +5,166 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Réalisations — MC G. S.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#05070f;--card:rgba(255,255,255,.035);--border:rgba(255,255,255,.09);--text:#f8fafc;--muted:#94a3b8;--cyan:#22d3ee;--violet:#8b5cf6;--pink:#ec4899}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;min-height:100vh}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px circle at 12% 8%,rgba(34,211,238,.16),transparent 50%),radial-gradient(700px circle at 88% 18%,rgba(139,92,246,.18),transparent 55%),radial-gradient(600px circle at 50% 100%,rgba(236,72,153,.10),transparent 55%)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1160px,92%);margin-inline:auto}
+    .header{position:sticky;top:0;z-index:100;backdrop-filter:blur(18px);background:rgba(5,7,15,.72);border-bottom:1px solid var(--border)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+    .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:.5rem}
+    .logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 14px var(--cyan)}
+    .nav{display:flex;align-items:center;gap:1.6rem}
+    .nav a{font-size:.94rem;color:var(--muted);font-weight:500;transition:.2s;position:relative}
+    .nav a:hover,.nav a.active{color:#fff}
+    .nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:2px}
+    .nav-cta{padding:.55rem 1.1rem!important;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#05070f!important;font-weight:700!important;box-shadow:0 6px 20px rgba(34,211,238,.22)}
+    .menu-btn{display:none;background:var(--card);border:1px solid var(--border);color:#fff;padding:.45rem .75rem;border-radius:10px;font-size:1.2rem;cursor:pointer}
+    .page-head{padding:4.5rem 0 3rem;text-align:center}
+    .badge{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem 1rem;border-radius:999px;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.3);color:var(--cyan);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1.2rem}
+    .badge i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);display:inline-block}
+    h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:1.1rem}
+    .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sub{color:var(--muted);font-size:1.12rem;max-width:620px;margin:0 auto}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;padding:1rem 0 4rem}
+    .project{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--border);border-radius:22px;overflow:hidden;transition:.28s;display:flex;flex-direction:column}
+    .project:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.42);box-shadow:0 22px 50px rgba(0,0,0,.45)}
+    .project-img{position:relative;height:210px;overflow:hidden}
+    .project-img img{width:100%;height:100%;object-fit:cover;transition:.45s}
+    .project:hover .project-img img{transform:scale(1.06)}
+    .project-body{padding:1.5rem;display:flex;flex-direction:column;flex:1}
+    .tag{align-self:flex-start;padding:.25rem .75rem;border-radius:999px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.28);color:var(--cyan);font-size:.76rem;font-weight:700;margin-bottom:.75rem}
+    .project h3{font-size:1.2rem;margin-bottom:.45rem}
+    .project p{color:var(--muted);font-size:.93rem;margin-bottom:1rem}
+    .project-link{margin-top:auto;color:var(--cyan);font-weight:600;font-size:.9rem}
+    .cta-banner{margin:0 0 4rem;padding:3rem 2rem;border-radius:24px;text-align:center;background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(139,92,246,.16));border:1px solid rgba(255,255,255,.12)}
+    .cta-banner h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:.6rem}
+    .cta-banner p{color:var(--muted);margin-bottom:1.5rem}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.7rem;border-radius:12px;font-weight:700;transition:.22s;border:none;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#05070f;box-shadow:0 10px 28px rgba(34,211,238,.28)}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .footer{border-top:1px solid var(--border);padding:2rem 0;color:var(--muted);font-size:.9rem}
+    .footer-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .f-links{display:flex;gap:1.3rem}
+    .footer a:hover{color:#fff}
+    @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:680px){.menu-btn{display:block}.nav{position:absolute;top:100%;left:0;right:0;background:#080c18;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;padding:1.2rem 1.5rem;display:none}.nav.open{display:flex}.grid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
   <header class="header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="logo">◆ MC <span>G. S.</span></a>
-      <button class="menu-toggle" aria-label="Menu">☰</button>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo"><span class="logo-dot"></span> MC G. S.</a>
+      <button class="menu-btn" aria-label="Menu">☰</button>
       <nav class="nav">
         <a href="index.html">Accueil</a>
         <a href="services.html">Services</a>
         <a href="realisations.html" class="active">Réalisations</a>
         <a href="a-propos.html">À propos</a>
-        <a href="contact.html" class="nav-btn">Contact</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="badge">Portfolio</span>
-        <h2>Mes <span class="gradient">réalisations</span> récentes</h2>
-        <p>Un aperçu de projets web modernes, rapides et orientés utilisateur.</p>
-      </div>
+  <main>
+    <section class="page-head container">
+      <span class="badge"><i></i> Portfolio</span>
+      <h1>Mes <span class="grad">réalisations</span> récentes.</h1>
+      <p class="sub">Un aperçu de projets web modernes, rapides et orientés utilisateur.</p>
+    </section>
 
-      <div class="grid-3">
-        <article class="project-card reveal">
-          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Projet E-commerce" />
+    <section class="container">
+      <div class="grid">
+        <article class="project">
+          <div class="project-img"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Nova Shop" /></div>
           <div class="project-body">
-            <span class="project-tag">E-commerce</span>
+            <span class="tag">E-commerce</span>
             <h3>Nova Shop</h3>
             <p>Boutique mode moderne avec paiement intégré et filtres dynamiques.</p>
+            <span class="project-link">Voir le projet →</span>
           </div>
         </article>
 
-        <article class="project-card reveal">
-          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Projet SaaS Dashboard" />
+        <article class="project">
+          <div class="project-img"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="DataPulse" /></div>
           <div class="project-body">
-            <span class="project-tag">SaaS / Dashboard</span>
+            <span class="tag">SaaS / Dashboard</span>
             <h3>DataPulse</h3>
             <p>Tableau de bord analytique temps réel avec graphiques interactifs.</p>
+            <span class="project-link">Voir le projet →</span>
           </div>
         </article>
 
-        <article class="project-card reveal">
-          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Site Restaurant" />
+        <article class="project">
+          <div class="project-img"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Maison Épicure" /></div>
           <div class="project-body">
-            <span class="project-tag">Vitrine</span>
+            <span class="tag">Vitrine</span>
             <h3>Maison Épicure</h3>
             <p>Site de restaurant haut de gamme avec réservation en ligne.</p>
+            <span class="project-link">Voir le projet →</span>
           </div>
         </article>
 
-        <article class="project-card reveal">
-          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="Site Immobilier" />
+        <article class="project">
+          <div class="project-img"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="Estia Immo" /></div>
           <div class="project-body">
-            <span class="project-tag">Immobilier</span>
+            <span class="tag">Immobilier</span>
             <h3>Estia Immo</h3>
             <p>Plateforme de biens immobiliers avec recherche avancée et carte.</p>
+            <span class="project-link">Voir le projet →</span>
           </div>
         </article>
 
-        <article class="project-card reveal">
-          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Portfolio créatif" />
+        <article class="project">
+          <div class="project-img"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Studio Créa" /></div>
           <div class="project-body">
-            <span class="project-tag">Portfolio</span>
+            <span class="tag">Portfolio</span>
             <h3>Studio Créa</h3>
             <p>Portfolio animé pour photographe avec galerie plein écran.</p>
+            <span class="project-link">Voir le projet →</span>
           </div>
         </article>
 
-        <article class="project-card reveal">
-          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Landing SaaS" />
+        <article class="project">
+          <div class="project-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="LaunchPro" /></div>
           <div class="project-body">
-            <span class="project-tag">Landing Page</span>
+            <span class="tag">Landing Page</span>
             <h3>LaunchPro</h3>
             <p>Page de lancement optimisée pour une campagne d'acquisition.</p>
+            <span class="project-link">Voir le projet →</span>
           </div>
         </article>
       </div>
-    </div>
+    </section>
+
+    <section class="container">
+      <div class="cta-banner">
+        <h2>Votre projet sera le <span class="grad">prochain</span> ?</h2>
+        <p>Discutons de votre idée et construisons quelque chose de mémorable.</p>
+        <a href="contact.html" class="btn btn-primary">Lancer mon projet →</a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-content">
+    <div class="container footer-in">
       <p>© <span id="year"></span> MC G. S. — Tous droits réservés.</p>
-      <div class="footer-links">
+      <div class="f-links">
         <a href="mentions-legales.html">Mentions légales</a>
         <a href="confidentialite.html">Confidentialité</a>
       </div>
     </div>
   </footer>
-  <script src="app.js" defer></script>
+  <script>
+    const btn=document.querySelector('.menu-btn'),nav=document.querySelector('.nav');
+    btn?.addEventListener('click',()=>{nav.classList.toggle('open');btn.textContent=nav.classList.contains('open')?'✕':'☰'});
+    const y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+  </script>
 </body>
 </html>
