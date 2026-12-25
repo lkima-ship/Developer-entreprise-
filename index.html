@@ -4,80 +4,86 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MC G. S. — Sites modernes, rapides & SEO</title>
-  <meta name="description" content="Développement web créatif : sites modernes, rapides et optimisés SEO. Design, performance et code propre du brief à la mise en ligne." />
+  <meta name="description" content="Développement web créatif : sites modernes, rapides et optimisés SEO. Design, performance et code propre." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Chemin RELATIF pour GitHub Pages -->
+  <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-
   <header class="header">
     <div class="container nav-wrapper">
-      <a href="index.html" class="logo">◆ MC G. S.</a>
-
-      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-        ☰
-      </button>
-
-      <nav class="nav" id="nav">
+      <a href="index.html" class="logo">◆ MC <span>G. S.</span></a>
+      <button class="menu-toggle" aria-label="Menu">☰</button>
+      <nav class="nav">
         <a href="index.html" class="active">Accueil</a>
         <a href="services.html">Services</a>
         <a href="realisations.html">Réalisations</a>
         <a href="a-propos.html">À propos</a>
-        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="nav-btn">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="contenu">
+  <main>
     <section class="hero">
-      <div class="container">
-        <span class="badge">Développement Web créatif</span>
-        <h1>MC G. S.<br><span class="gradient">Sites modernes, rapides & SEO.</span></h1>
-        <p class="lead">
-          Je conçois des sites qui captent l'attention et convertissent :
-          design, performance et code propre — du brief à la mise en ligne.
-        </p>
-        <div class="cta-group">
-          <a href="realisations.html" class="btn btn-primary">Voir les réalisations</a>
-          <a href="contact.html" class="btn btn-secondary">Me contacter</a>
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Développement Web créatif</span>
+          <h1>MC G. S.<br><span class="gradient">Sites modernes, rapides & SEO.</span></h1>
+          <p class="lead">Je conçois des sites qui captent l'attention et convertissent : design, performance et code propre — du brief à la mise en ligne.</p>
+          <div class="cta-group">
+            <a href="realisations.html" class="btn btn-primary">Voir les réalisations →</a>
+            <a href="contact.html" class="btn btn-secondary">Me contacter</a>
+          </div>
         </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80" alt="Interface web moderne et analytics" />
+        </div>
+      </div>
+    </section>
 
-        <div class="features">
-          <div class="feature-card">
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pourquoi travailler avec moi ?</h2>
+          <p>Une approche claire, orientée résultats et vitesse.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card reveal">
             <span class="icon">⚡</span>
             <h3>Performance</h3>
-            <p>Chargement ultra-rapide et scores Lighthouse optimisés.</p>
+            <p>Chargement ultra-rapide et scores Lighthouse optimisés pour retenir vos visiteurs.</p>
           </div>
-          <div class="feature-card">
+          <div class="card reveal">
             <span class="icon">🎨</span>
             <h3>Design créatif</h3>
-            <p>Interfaces modernes, accessibles et pensées pour convertir.</p>
+            <p>Interfaces modernes, accessibles et pensées pour convertir dès le premier regard.</p>
           </div>
-          <div class="feature-card">
+          <div class="card reveal">
             <span class="icon">🔍</span>
             <h3>SEO propre</h3>
-            <p>Structure sémantique, balises propres et bases solides.</p>
+            <p>Structure sémantique, balises propres et bases techniques solides pour Google.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="stack">
+    <section class="section">
       <div class="container">
-        <h2>Ce que je construis</h2>
-        <p class="subtitle">Un stack simple : design → code propre → résultats.</p>
-
+        <div class="section-head">
+          <h2>Ce que je construis</h2>
+          <p>Un stack simple : design → code propre → résultats.</p>
+        </div>
         <div class="tags">
-          <span>Direction</span>
+          <span>Direction artistique</span>
           <span>UI & UX</span>
           <span>Code Clean</span>
           <span>Optimisation</span>
           <span>Vitesse</span>
           <span>SEO Technique</span>
+          <span>Responsive Mobile</span>
         </div>
       </div>
     </section>
@@ -92,7 +98,6 @@
       </div>
     </div>
   </footer>
-
   <script src="app.js" defer></script>
 </body>
 </html>
