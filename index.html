@@ -4,24 +4,82 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MC G. S. — Sites modernes, rapides & SEO</title>
-  <meta name="description" content="Développement web créatif : sites modernes, rapides et optimisés SEO. Design, performance et code propre." />
+  <meta name="description" content="Développement web créatif : sites modernes, rapides et optimisés SEO." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#05070f;--card:rgba(255,255,255,.035);--border:rgba(255,255,255,.09);--text:#f8fafc;--muted:#94a3b8;--cyan:#22d3ee;--violet:#8b5cf6;--pink:#ec4899}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(650px circle at 10% 5%,rgba(34,211,238,.16),transparent 50%),radial-gradient(700px circle at 90% 15%,rgba(139,92,246,.18),transparent 55%),radial-gradient(600px circle at 50% 95%,rgba(236,72,153,.10),transparent 55%)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1160px,92%);margin-inline:auto}
+    .header{position:sticky;top:0;z-index:100;backdrop-filter:blur(18px);background:rgba(5,7,15,.72);border-bottom:1px solid var(--border)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+    .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:.5rem}
+    .logo-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 14px var(--cyan)}
+    .nav{display:flex;align-items:center;gap:1.6rem}
+    .nav a{font-size:.94rem;color:var(--muted);font-weight:500;transition:.2s;position:relative}
+    .nav a:hover,.nav a.active{color:#fff}
+    .nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:2px}
+    .nav-cta{padding:.55rem 1.1rem!important;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#05070f!important;font-weight:700!important;box-shadow:0 6px 20px rgba(34,211,238,.22)}
+    .menu-btn{display:none;background:var(--card);border:1px solid var(--border);color:#fff;padding:.45rem .75rem;border-radius:10px;font-size:1.2rem;cursor:pointer}
+    .hero{padding:4.5rem 0 3.5rem}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+    .badge{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem 1rem;border-radius:999px;background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.3);color:var(--cyan);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1.2rem}
+    .badge i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+    h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.08;letter-spacing:-.03em;margin-bottom:1.1rem}
+    .grad{background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:1.12rem;max-width:560px;margin-bottom:1.9rem}
+    .cta-row{display:flex;gap:.9rem;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.6rem;border-radius:12px;font-weight:700;transition:.22s;border:none;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#05070f;box-shadow:0 10px 28px rgba(34,211,238,.28)}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-ghost{border:1px solid var(--border);background:var(--card);color:#fff}
+    .btn-ghost:hover{border-color:rgba(255,255,255,.28)}
+    .hero-img{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--border);box-shadow:0 28px 70px rgba(0,0,0,.6)}
+    .hero-img img{width:100%;height:400px;object-fit:cover}
+    .floating{position:absolute;bottom:1.2rem;left:1.2rem;right:1.2rem;padding:1rem 1.2rem;border-radius:16px;background:rgba(5,7,15,.78);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;align-items:center}
+    .floating strong{display:block;font-size:1.05rem}
+    .floating span{font-size:.82rem;color:var(--muted)}
+    .section{padding:4rem 0;border-top:1px solid var(--border)}
+    .section-head{text-align:center;margin-bottom:2.5rem}
+    .section-head h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:.5rem}
+    .section-head p{color:var(--muted)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.7rem;transition:.25s}
+    .card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.4)}
+    .icon-box{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);color:var(--cyan);margin-bottom:1rem}
+    .icon-box svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .card h3{font-size:1.18rem;margin-bottom:.45rem}
+    .card p{color:var(--muted);font-size:.94rem}
+    .tags{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin-top:1.4rem}
+    .tags span{padding:.45rem 1rem;border-radius:999px;background:var(--card);border:1px solid var(--border);font-size:.88rem;color:#cbd5e1}
+    .cta-banner{margin:3rem 0 4rem;padding:3rem 2rem;border-radius:24px;text-align:center;background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(139,92,246,.16));border:1px solid rgba(255,255,255,.12)}
+    .cta-banner h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:.6rem}
+    .cta-banner p{color:var(--muted);margin-bottom:1.5rem}
+    .footer{border-top:1px solid var(--border);padding:2rem 0;color:var(--muted);font-size:.9rem}
+    .footer-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .f-links{display:flex;gap:1.3rem}
+    .footer a:hover{color:#fff}
+    @media(max-width:900px){.hero-grid,.grid-3{grid-template-columns:1fr}.hero-img img{height:290px}}
+    @media(max-width:680px){.menu-btn{display:block}.nav{position:absolute;top:100%;left:0;right:0;background:#080c18;border-bottom:1px solid var(--border);flex-direction:column;align-items:flex-start;padding:1.2rem 1.5rem;display:none}.nav.open{display:flex}}
+  </style>
 </head>
 <body>
   <header class="header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="logo">◆ MC <span>G. S.</span></a>
-      <button class="menu-toggle" aria-label="Menu">☰</button>
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo"><span class="logo-dot"></span> MC G. S.</a>
+      <button class="menu-btn" aria-label="Menu">☰</button>
       <nav class="nav">
         <a href="index.html" class="active">Accueil</a>
         <a href="services.html">Services</a>
         <a href="realisations.html">Réalisations</a>
         <a href="a-propos.html">À propos</a>
-        <a href="contact.html" class="nav-btn">Contact</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
@@ -30,16 +88,20 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="badge">Développement Web créatif</span>
-          <h1>MC G. S.<br><span class="gradient">Sites modernes, rapides & SEO.</span></h1>
+          <span class="badge"><i></i> Développement Web créatif</span>
+          <h1>MC G. S.<br><span class="grad">Sites modernes, rapides & SEO.</span></h1>
           <p class="lead">Je conçois des sites qui captent l'attention et convertissent : design, performance et code propre — du brief à la mise en ligne.</p>
-          <div class="cta-group">
+          <div class="cta-row">
             <a href="realisations.html" class="btn btn-primary">Voir les réalisations →</a>
-            <a href="contact.html" class="btn btn-secondary">Me contacter</a>
+            <a href="contact.html" class="btn btn-ghost">Me contacter</a>
           </div>
         </div>
-        <div class="hero-visual">
-          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80" alt="Interface web moderne et analytics" />
+        <div class="hero-img">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=80" alt="Interface web moderne" />
+          <div class="floating">
+            <div><strong>Performance 98/100</strong><span>Lighthouse & Core Web Vitals</span></div>
+            <span style="color:var(--cyan);font-weight:700;">● En ligne</span>
+          </div>
         </div>
       </div>
     </section>
@@ -47,22 +109,22 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Pourquoi travailler avec moi ?</h2>
+          <h2>Pourquoi travailler <span class="grad">avec moi</span> ?</h2>
           <p>Une approche claire, orientée résultats et vitesse.</p>
         </div>
         <div class="grid-3">
-          <div class="card reveal">
-            <span class="icon">⚡</span>
+          <div class="card">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
             <h3>Performance</h3>
             <p>Chargement ultra-rapide et scores Lighthouse optimisés pour retenir vos visiteurs.</p>
           </div>
-          <div class="card reveal">
-            <span class="icon">🎨</span>
+          <div class="card">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div>
             <h3>Design créatif</h3>
             <p>Interfaces modernes, accessibles et pensées pour convertir dès le premier regard.</p>
           </div>
-          <div class="card reveal">
-            <span class="icon">🔍</span>
+          <div class="card">
+            <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
             <h3>SEO propre</h3>
             <p>Structure sémantique, balises propres et bases techniques solides pour Google.</p>
           </div>
@@ -73,31 +135,38 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Ce que je construis</h2>
+          <h2>Ce que je <span class="grad">construis</span></h2>
           <p>Un stack simple : design → code propre → résultats.</p>
         </div>
         <div class="tags">
-          <span>Direction artistique</span>
-          <span>UI & UX</span>
-          <span>Code Clean</span>
-          <span>Optimisation</span>
-          <span>Vitesse</span>
-          <span>SEO Technique</span>
-          <span>Responsive Mobile</span>
+          <span>Direction artistique</span><span>UI & UX</span><span>Code Clean</span>
+          <span>Optimisation</span><span>Vitesse</span><span>SEO Technique</span><span>Responsive Mobile</span>
         </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta-banner">
+        <h2>Prêt à lancer votre <span class="grad">nouveau site</span> ?</h2>
+        <p>Parlons de votre projet et obtenez une réponse rapide sous 24h.</p>
+        <a href="contact.html" class="btn btn-primary">Demander un devis →</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-content">
+    <div class="container footer-in">
       <p>© <span id="year"></span> MC G. S. — Tous droits réservés.</p>
-      <div class="footer-links">
+      <div class="f-links">
         <a href="mentions-legales.html">Mentions légales</a>
         <a href="confidentialite.html">Confidentialité</a>
       </div>
     </div>
   </footer>
-  <script src="app.js" defer></script>
+  <script>
+    const btn=document.querySelector('.menu-btn'),nav=document.querySelector('.nav');
+    btn?.addEventListener('click',()=>{nav.classList.toggle('open');btn.textContent=nav.classList.contains('open')?'✕':'☰'});
+    const y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+  </script>
 </body>
 </html>
